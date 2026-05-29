@@ -1,0 +1,11 @@
+<IfModule mod_mime.c>
+  AddType application/javascript .js.br
+  AddType application/wasm .wasm.br
+  AddType application/octet-stream .data.br
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.br$">
+    Header set Content-Encoding br
+  </FilesMatch>
+</IfModule>
